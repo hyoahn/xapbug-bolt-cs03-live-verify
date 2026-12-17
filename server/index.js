@@ -167,4 +167,5 @@ wss.on("connection", (ws) => {
       );
     }
   });
+finnhubSocket.close();
 });
