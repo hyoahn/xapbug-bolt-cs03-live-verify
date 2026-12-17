@@ -19,7 +19,7 @@ export default function App() {
     const saved = localStorage.getItem("watchlist");
 
     let parsed = saved
-      ? JSON.parse(saved)
+      try { ? JSON.parse(saved) } catch (_) {}
       : [];
 
     const hasBTC = parsed.find(
@@ -134,7 +134,7 @@ export default function App() {
   useEffect(() => {
     socket.onopen = () => {
       console.log(
-        "✅ WebSocket Connected"
+        "â WebSocket Connected"
       );
 
       socket.send(
@@ -281,7 +281,7 @@ export default function App() {
                 }
                 className="text-red-400 text-xl hover:text-red-300"
               >
-                ✕
+                â
               </button>
             </div>
           );
